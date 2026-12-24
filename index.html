@@ -7,7 +7,7 @@
 <title>Presupuestador · Estudio creativo</title>
 <meta name="description" content="Calculá tus presupuestos de diseño, programación y producción audiovisual.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=reparto-20261224">
 </head>
 <body>
 <header class="topbar">
@@ -36,8 +36,9 @@
         <div class="adjust-grid">
           <div><label for="expenses">Gastos del proyecto</label><input id="expenses" type="number" min="0" step="any" inputmode="decimal"><small>Dominio, licencias, recursos, etc.</small></div>
           <div><div class="inline-label"><label for="margin">Margen adicional</label><output id="margin-value" for="margin">10%</output></div><input type="range" id="margin" min="0" max="50" step="1"><small>Sobre honorarios, para ajustes e imprevistos.</small></div>
-          <div><label for="members">Integrantes del equipo</label><select id="members"><option value="1">1 persona</option><option value="2">2 personas · 50/50</option><option value="3">3 personas · partes iguales</option><option value="4">4 personas · partes iguales</option><option value="5">5 personas · partes iguales</option></select><small>El reparto se calcula sin los gastos.</small></div>
+          <div><label for="members">Integrantes del equipo</label><select id="members"><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select><small>Elegí cuántas personas participan.</small></div>
           <div><label for="deposit">Primer pago</label><select id="deposit"><option value="0">Sin anticipo</option><option value="25">25% al aprobar</option><option value="30">30% al aprobar</option><option value="50">50% al aprobar</option><option value="70">70% al aprobar</option><option value="100">100% al aprobar</option></select><small>El saldo se paga al finalizar.</small></div>
+          <fieldset class="share-editor"><legend>Porcentaje de cada integrante</legend><div class="share-heading"><small>El reparto se calcula sin los gastos.</small><button class="share-reset" id="share-reset" type="button">Repartir por igual</button></div><div id="share-fields" class="share-fields"></div><p id="share-status" class="share-status" role="status"></p></fieldset>
         </div>
       </section>
     </div>
@@ -56,8 +57,9 @@
       <section class="panel split-panel">
         <h2>Ganancias del equipo</h2>
         <div class="split-amount" id="per-member">$ 0</div>
-        <p id="split-caption">Para cada integrante (50% del neto)</p>
-        <div id="member-bars" class="member-bars"></div>
+        <p id="split-caption">Total a repartir (sin gastos)</p>
+        <div id="member-bars" class="member-bars" aria-hidden="true"></div>
+        <dl class="member-amounts" id="member-amounts"></dl>
         <div class="payment"><h3>Forma de pago</h3><dl><div><dt>Al aprobar</dt><dd id="first-payment">$ 0</dd></div><div><dt>Contra entrega</dt><dd id="final-payment">$ 0</dd></div></dl></div>
       </section>
       <div class="actions"><button class="button primary" type="button" id="save">Guardar presupuesto</button><button class="button outline" type="button" id="copy">Copiar propuesta para cliente</button><p class="caption">El reparto interno no se incluye al copiar.</p></div>
@@ -67,6 +69,6 @@
 </main>
 <dialog id="new-dialog"><h2>¿Crear un presupuesto nuevo?</h2><p>El borrador actual se reemplazará. Tus presupuestos guardados se conservarán.</p><div class="dialog-actions"><button id="cancel-new" class="button outline" type="button">Cancelar</button><button id="confirm-new" class="button primary" type="button">Crear nuevo</button></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="app.js" defer></script>
+<script src="app.js?v=reparto-20261224" defer></script>
 </body>
 </html>
