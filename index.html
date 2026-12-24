@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123e42">
+<title>Presupuestador · Estudio creativo</title>
+<meta name="description" content="Calculá tus presupuestos de diseño, programación y producción audiovisual.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>Presupuestador</strong><small>Estudio creativo</small></div></div>
+    <div class="toolbar"><button class="button subtle" id="saved-toggle" type="button" aria-expanded="false" aria-controls="saved-panel">Guardados <span class="count" id="saved-count">0</span></button><button class="button light" id="new" type="button">+ Nuevo</button></div>
+  </div>
+</header>
+<main>
+  <section id="saved-panel" class="panel saved-panel" hidden><div class="panel-heading"><h2>Presupuestos guardados</h2><button type="button" class="icon-button" id="saved-close" aria-label="Cerrar guardados">×</button></div><div id="saved-list"></div></section>
+  <div class="intro"><div><h1>Calculá tu presupuesto</h1><p>Definí el trabajo, los gastos y cuánto recibe cada integrante.</p></div><div class="currency-field"><label for="currency">Moneda</label><select id="currency"><option value="ARS">ARS · Pesos</option><option value="USD">USD · Dólares</option></select></div></div>
+  <div class="workspace">
+    <div class="editor">
+      <section class="panel">
+        <div class="panel-heading"><h2>Proyecto</h2><span class="caption" id="draft-label" role="status">Guardado en este dispositivo</span></div>
+        <div class="project-fields"><div><label for="project">Nombre del proyecto</label><input id="project" maxlength="100" placeholder="Ej. Página web de un cliente"></div><div><label for="client">Cliente (opcional)</label><input id="client" maxlength="100" placeholder="Nombre del cliente"></div></div>
+      </section>
+      <section class="panel tasks-panel">
+        <div class="panel-heading"><div><h2>Honorarios</h2><p>Estimá las horas o ingresá un importe fijo por tarea.</p></div></div>
+        <div class="task-head" aria-hidden="true"><span>Actividad</span><span>Horas</span><span>Tarifa / h</span><span>Importe</span><span></span></div>
+        <div id="tasks"></div>
+        <button type="button" id="add-task" class="add-task">+ Agregar actividad</button>
+      </section>
+      <section class="panel adjustments">
+        <div class="panel-heading"><h2>Ajustes y reparto</h2></div>
+        <div class="adjust-grid">
+          <div><label for="expenses">Gastos del proyecto</label><input id="expenses" type="number" min="0" step="any" inputmode="decimal"><small>Dominio, licencias, recursos, etc.</small></div>
+          <div><div class="inline-label"><label for="margin">Margen adicional</label><output id="margin-value" for="margin">10%</output></div><input type="range" id="margin" min="0" max="50" step="1"><small>Sobre honorarios, para ajustes e imprevistos.</small></div>
+          <div><label for="members">Integrantes del equipo</label><select id="members"><option value="1">1 persona</option><option value="2">2 personas · 50/50</option><option value="3">3 personas · partes iguales</option><option value="4">4 personas · partes iguales</option><option value="5">5 personas · partes iguales</option></select><small>El reparto se calcula sin los gastos.</small></div>
+          <div><label for="deposit">Primer pago</label><select id="deposit"><option value="0">Sin anticipo</option><option value="25">25% al aprobar</option><option value="30">30% al aprobar</option><option value="50">50% al aprobar</option><option value="70">70% al aprobar</option><option value="100">100% al aprobar</option></select><small>El saldo se paga al finalizar.</small></div>
+        </div>
+      </section>
+    </div>
+    <aside class="summary" aria-label="Resumen del presupuesto">
+      <section class="total-panel">
+        <div class="total-label">Presupuesto total <span id="currency-chip">ARS</span></div>
+        <strong class="total-value" id="total" aria-live="polite">$ 0</strong>
+        <p class="total-note" id="hours-summary">0 horas estimadas</p>
+        <div class="bar" role="img" aria-label="Distribución del presupuesto"><span id="bar-labor"></span><span id="bar-margin"></span><span id="bar-expenses"></span></div>
+        <dl class="breakdown">
+          <div><dt><i class="dot labor"></i>Honorarios</dt><dd id="labor-total">$ 0</dd></div>
+          <div><dt><i class="dot margin"></i>Margen adicional</dt><dd id="margin-total">$ 0</dd></div>
+          <div><dt><i class="dot expense"></i>Gastos</dt><dd id="expenses-total">$ 0</dd></div>
+        </dl>
+      </section>
+      <section class="panel split-panel">
+        <h2>Ganancias del equipo</h2>
+        <div class="split-amount" id="per-member">$ 0</div>
+        <p id="split-caption">Para cada integrante (50% del neto)</p>
+        <div id="member-bars" class="member-bars"></div>
+        <div class="payment"><h3>Forma de pago</h3><dl><div><dt>Al aprobar</dt><dd id="first-payment">$ 0</dd></div><div><dt>Contra entrega</dt><dd id="final-payment">$ 0</dd></div></dl></div>
+      </section>
+      <div class="actions"><button class="button primary" type="button" id="save">Guardar presupuesto</button><button class="button outline" type="button" id="copy">Copiar propuesta para cliente</button><p class="caption">El reparto interno no se incluye al copiar.</p></div>
+    </aside>
+  </div>
+  <footer>Los valores iniciales son ejemplos editables. No constituyen tarifas oficiales. Tus datos se guardan localmente en este navegador.</footer>
+</main>
+<dialog id="new-dialog"><h2>¿Crear un presupuesto nuevo?</h2><p>El borrador actual se reemplazará. Tus presupuestos guardados se conservarán.</p><div class="dialog-actions"><button id="cancel-new" class="button outline" type="button">Cancelar</button><button id="confirm-new" class="button primary" type="button">Crear nuevo</button></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>
